@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Home Guide 🏡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sage-dark:#33473A;
+    --sage:#5F7A63;
+    --sage-pale:#E7ECE2;
+    --paper:#FBF9F4;
+    --card:#FFFFFF;
+    --rust:#A8553F;
+    --rust-pale:#F3DFD8;
+    --mustard:#D9A441;
+    --mustard-pale:#FBEFD6;
+    --ink:#2B2E2A;
+    --ink-soft:#6B7268;
+    --line:#DEDCD0;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Karla',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    color:var(--sage-dark);
+    letter-spacing:-0.01em;
+  }
+  .id-text{
+    color:var(--ink-soft);
+    font-style:italic;
+    font-size:0.92em;
+  }
+  header{
+    background:var(--sage-dark);
+    color:var(--paper);
+    padding:36px 20px 28px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  header::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      radial-gradient(circle at 15% 30%, rgba(255,255,255,0.05) 0, transparent 40%),
+      radial-gradient(circle at 85% 70%, rgba(255,255,255,0.05) 0, transparent 40%);
+  }
+  header .stamp{
+    display:inline-block;
+    font-size:2.1rem;
+    margin-bottom:6px;
+  }
+  header h1{
+    color:#fff;
+    font-size:1.9rem;
+    margin:0 0 2px;
+  }
+  header .subtitle{
+    color:var(--sage-pale);
+    font-style:italic;
+    font-size:1rem;
+    margin:0;
+  }
+  header .welcome{
+    max-width:520px;
+    margin:14px auto 0;
+    font-size:0.92rem;
+    color:#E7ECE2;
+    position:relative;
+  }
+  nav.tabs{
+    display:flex;
+    overflow-x:auto;
+    gap:8px;
+    padding:14px 16px;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    position:sticky;
+    top:0;
+    z-index:10;
+    backdrop-filter:blur(6px);
+    background:rgba(251,249,244,0.94);
+  }
+  nav.tabs button{
+    flex:0 0 auto;
+    font-family:'Karla',sans-serif;
+    font-weight:600;
+    font-size:0.88rem;
+    padding:9px 16px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--card);
+    color:var(--sage-dark);
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  nav.tabs button.active{
+    background:var(--sage-dark);
+    color:#fff;
+    border-color:var(--sage-dark);
+  }
+  main{
+    max-width:880px;
+    margin:0 auto;
+    padding:24px 18px 60px;
+  }
+  section.panel{display:none;}
+  section.panel.active{display:block; animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;}}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin:8px 0 18px;
+  }
+  .section-head h2{font-size:1.5rem; margin:0;}
+  .section-head .id-text{margin:0;}
+  .note-strip{
+    background:var(--mustard-pale);
+    border:1px solid var(--mustard);
+    border-radius:var(--radius);
+    padding:14px 16px;
+    margin-bottom:20px;
+    font-size:0.9rem;
+  }
+  .note-strip b{color:var(--sage-dark);}
+  .meal-block{margin-bottom:34px;}
+  .meal-block > h3{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:1.15rem;
+    border-bottom:2px solid var(--sage-pale);
+    padding-bottom:8px;
+  }
+  .card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(220px,1fr));
+    gap:14px;
+    margin-top:14px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px;
+    position:relative;
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    top:0; left:18px;
+    width:34px; height:8px;
+    background:var(--rust-pale);
+    border-radius:0 0 6px 6px;
+  }
+  .card h4{
+    margin:8px 0 2px;
+    font-family:'Fraunces',serif;
+    font-size:1.05rem;
+    color:var(--sage-dark);
+  }
+  .card .id-text{display:block; margin-bottom:8px;}
+  .card ul{
+    margin:0;
+    padding-left:18px;
+    font-size:0.87rem;
+  }
+  .card .tag{
+    display:inline-block;
+    font-size:0.72rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    color:var(--rust);
+    background:var(--rust-pale);
+    padding:2px 8px;
+    border-radius:999px;
+    margin-bottom:6px;
+  }
+  .timetable-wrap{overflow-x:auto;}
+  .timetable{
+    display:grid;
+    grid-template-columns:repeat(7, minmax(150px,1fr));
+    gap:10px;
+    min-width:900px;
+  }
+  .day-col{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:12px;
+  }
+  .day-col h4{
+    margin:0 0 10px;
+    text-align:center;
+    font-family:'Fraunces',serif;
+    color:var(--sage-dark);
+    border-bottom:2px solid var(--sage-pale);
+    padding-bottom:8px;
+  }
+  .slot{
+    font-size:0.82rem;
+    padding:7px 8px;
+    border-radius:8px;
+    margin-bottom:6px;
+    background:var(--sage-pale);
+  }
+  .slot .time{
+    display:block;
+    font-weight:700;
+    color:var(--sage-dark);
+    font-size:0.74rem;
+  }
+  .rule-group{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    margin-bottom:12px;
+    overflow:hidden;
+  }
+  .rule-group summary{
+    cursor:pointer;
+    list-style:none;
+    padding:14px 16px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    color:var(--sage-dark);
+    font-size:1.02rem;
+  }
+  .rule-group summary::-webkit-details-marker{display:none;}
+  .rule-group summary::after{
+    content:"▾";
+    margin-left:auto;
+    color:var(--ink-soft);
+    transition:transform .15s ease;
+  }
+  .rule-group[open] summary::after{transform:rotate(180deg);}
+  .rule-list{padding:0 16px 14px;}
+  .rule-item{
+    display:flex;
+    gap:10px;
+    padding:8px 0;
+    border-top:1px solid var(--sage-pale);
+    font-size:0.9rem;
+  }
+  .rule-item:first-child{border-top:none;}
+  .rule-item .mark{
+    flex:0 0 auto;
+    width:22px; height:22px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:0.78rem;
+    font-weight:700;
+    color:#fff;
+  }
+  .rule-item.yes .mark{background:var(--sage);}
+  .rule-item.no .mark{background:var(--rust);}
+  .contact-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(240px,1fr));
+    gap:14px;
+  }
+  .contact-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:5px solid var(--rust);
+    border-radius:var(--radius);
+    padding:14px 16px;
+  }
+  .contact-card.emergency{border-left-color:#C0392B; background:var(--rust-pale);}
+  .contact-card h4{margin:0 0 4px; font-family:'Fraunces',serif; color:var(--sage-dark);}
+  .contact-card .num{
+    font-size:1.1rem;
+    font-weight:700;
+    color:var(--rust);
+  }
+  .contact-card a{color:var(--rust); text-decoration:none;}
+  footer{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:0.82rem;
+    padding:20px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="stamp">🏡</span>
+  <h1>Our Home Guide</h1>
+  <p class="subtitle">Panduan Rumah Kita</p>
+  <p class="welcome">
+    Welcome, and thank you for joining our family! This guide has everything you need —
+    recipes, the weekly schedule, house rules, and important contacts. Please ask us
+    anytime you're unsure.<br><br>
+    <span class="id-text" style="color:#E7ECE2;">Selamat datang, dan terima kasih sudah bergabung dengan keluarga kami! Panduan ini berisi
+    semua yang Anda butuhkan — resep, jadwal mingguan, peraturan rumah, dan kontak penting.
+    Silakan bertanya kapan saja jika ada yang tidak jelas.</span>
+  </p>
+</header>
+
+<nav class="tabs">
+  <button data-target="recipes" class="active">🍳 Recipes</button>
+  <button data-target="timetable">📅 Timetable</button>
+  <button data-target="rules">📜 House Rules</button>
+  <button data-target="baby">👶 Baby Care</button>
+  <button data-target="contacts">📞 Contacts</button>
+</nav>
+
+<main>
+
+  <section id="recipes" class="panel active">
+    <div class="section-head">
+      <h2>🍽️ Recipe Options</h2>
+      <span class="id-text">Pilihan Resep Masakan</span>
+    </div>
+
+    <div class="note-strip">
+      <b>⭐ Household Preferences · Preferensi Keluarga</b><br>
+      🚫 No shellfish for Mdm · <span class="id-text">Tidak ada makanan laut untuk Ibu</span><br>
+      🥗 Light, not too oily or salty · <span class="id-text">Ringan, tidak terlalu berminyak atau asin</span><br>
+      🍽️ Dinner = 1 protein + 1 vegetable + rice · <span class="id-text">Makan malam = 1 protein + 1 sayur + nasi</span>
+    </div>
+
+    <div class="meal-block">
+      <h3>☀️ Breakfast <span class="id-text">Sarapan</span></h3>
+      <div class="card-grid">
+        <div class="card">
+          <span class="tag">Everyday</span>
+          <h4>Oats with banana</h4>
+          <span class="id-text">Oatmeal dengan pisang</span>
+          <ul>
+            <li>1/2 cup oats, cooked with milk or water</li>
+            <li>Top with sliced banana &amp; honey</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">Everyday</span>
+          <h4>Toast &amp; eggs</h4>
+          <span class="id-text">Roti panggang &amp; telur</span>
+          <ul>
+            <li>2 slices wholemeal toast</li>
+            <li>2 eggs, scrambled or fried</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="meal-block">
+      <h3>🌤️ Lunch <span class="id-text">Makan Siang</span></h3>
+      <div class="card-grid">
+        <div class="card">
+          <span class="tag">Asian</span>
+          <h4>Fried rice with vegetables</h4>
+          <span class="id-text">Nasi goreng sayur</span>
+          <ul>
+            <li>Rice, mixed vegetables, 1 egg</li>
+            <li>Light soy sauce, no MSG</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">Western</span>
+          <h4>Grilled chicken salad</h4>
+          <span class="id-text">Salad ayam panggang</span>
+          <ul>
+            <li>Grilled chicken breast, sliced</li>
+            <li>Mixed greens, light dressing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="meal-block">
+      <h3>🌙 Dinner <span class="id-text">Makan Malam</span></h3>
+      <div class="card-grid">
+        <div class="card">
+          <span class="tag">Meat / Fish</span>
+          <h4>Steamed fish</h4>
+          <span class="id-text">Ikan kukus</span>
+          <ul>
+            <li>White fish, ginger, spring onion</li>
+            <li>Steam 10–12 mins</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">Vegetables</span>
+          <h4>Stir-fried greens</h4>
+          <span class="id-text">Sayur tumis</span>
+          <ul>
+            <li>Any leafy green, garlic</li>
+            <li>Light oil, quick stir-fry</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">Soup</span>
+          <h4>Clear vegetable soup</h4>
+          <span class="id-text">Sup sayur bening</span>
+          <ul>
+            <li>Carrot, potato, sweet corn</li>
+            <li>Simmer 20 mins</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="timetable" class="panel">
+    <div class="section-head">
+      <h2>📅 Weekly Timetable</h2>
+      <span class="id-text">Jadwal Mingguan</span>
+    </div>
+
+    <div class="timetable-wrap">
+      <div class="timetable">
+        <div class="day-col">
+          <h4>Mon</h4>
+          <div class="slot"><span class="time">7:00</span>Prepare breakfast</div>
+          <div class="slot"><span class="time">9:00</span>Laundry</div>
+          <div class="slot"><span class="time">12:00</span>Prepare lunch</div>
+          <div class="slot"><span class="time">15:00</span>Cleaning</div>
+          <div class="slot"><span class="time">18:30</span>Prepare dinner</div>
+        </div>
+        <div class="day-col">
+          <h4>Tue</h4>
+          <div class="slot"><span class="time">7:00</span>Prepare breakfast</div>
+          <div class="slot"><span class="time">9:00</span>Grocery run</div>
+          <div class="slot"><span class="time">12:00</span>Prepare lunch</div>
+          <div class="slot"><span class="time">15:00</span>Ironing</div>
+          <div class="slot"><span class="time">18:30</span>Prepare dinner</div>
+        </div>
+        <div class="day-col">
+          <h4>Wed</h4>
+          <div class="slot"><span class="time">7:00</span>Prepare breakfast</div>
+          <div class="slot"><span class="time">9:00</span>Deep clean kitchen</div>
+          <div class="slot"><span class="time">12:00</span>Prepare lunch</div>
+          <div class="slot"><span class="time">18:30</span>Prepare dinner</div>
+        </div>
+        <div class="day-col">
+          <h4>Thu</h4>
+          <div class="slot"><span class="time">7:00</span>Prepare breakfast</div>
+          <div class="slot"><span class="time">9:00</span>Laundry</div>
+          <div class="slot"><span class="time">12:00</span>Prepare lunch</div>
+          <div class="slot"><span class="time">15:00</span>Cleaning</div>
+          <div class="slot"><span class="time">18:30</span>Prepare dinner</div>
+        </div>
+        <div class="day-col">
+          <h4>Fri</h4>
+          <div class="slot"><span class="time">7:00</span>Prepare breakfast</div>
+          <div class="slot"><span class="time">9:00</span>Bathroom clean</div>
+          <div class="slot"><span class="time">12:00</span>Prepare lunch</div>
+          <div class="slot"><span class="time">18:30</span>Prepare dinner</div>
+        </div>
+        <div class="day-col">
+          <h4 style="color:var(--rust);">Sat</h4>
+          <div class="slot"><span class="time">8:00</span>Prepare breakfast</div>
+          <div class="slot"><span class="time">10:00</span>Light tidy-up</div>
+          <div class="slot"><span class="time">13:00</span>Prepare lunch</div>
+          <div class="slot"><span class="time">Rest of day</span>Free / rest time</div>
+        </div>
+        <div class="day-col">
+          <h4 style="color:var(--rust);">Sun</h4>
+          <div class="slot"><span class="time">—</span>Day off</div>
+          <div class="slot"><span class="time">—</span>Istirahat</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rules" class="panel">
+    <div class="section-head">
+      <h2>📜 House Rules</h2>
+      <span class="id-text">Peraturan Rumah</span>
+    </div>
+
+    <div class="note-strip">
+      🤝 <b>We hope to build a good and respectful working relationship together.</b><br>
+      <span class="id-text">Kami berharap bisa membangun hubungan kerja yang baik dan saling menghargai.</span>
+    </div>
+
+    <details class="rule-group" open>
+      <summary>🤝 Honesty &amp; Communication <span class="id-text">· Kejujuran &amp; Komunikasi</span></summary>
+      <div class="rule-list">
+        <div class="rule-item yes"><span class="mark">✓</span>We work based on trust. If unsure, please ask. <span class="id-text">Kami bekerja berdasarkan kepercayaan.</span></div>
+        <div class="rule-item no"><span class="mark">✕</span>Do not use our things without permission. <span class="id-text">Jangan menggunakan barang tanpa izin.</span></div>
+        <div class="rule-item yes"><span class="mark">✓</span>Tell us immediately if anything is broken. <span class="id-text">Segera beri tahu jika ada barang yang rusak.</span></div>
+      </div>
+    </details>
+
+    <details class="rule-group">
+      <summary>📱 Phone &amp; Privacy <span class="id-text">· HP &amp; Privasi</span></summary>
+      <div class="rule-list">
+        <div class="rule-item yes"><span class="mark">✓</span>Use your phone during rest time only. <span class="id-text">Gunakan HP hanya saat istirahat.</span></div>
+        <div class="rule-item no"><span class="mark">✕</span>Do not share our home address with anyone. <span class="id-text">Jangan bagikan alamat rumah.</span></div>
+        <div class="rule-item no"><span class="mark">✕</span>No visitors allowed. <span class="id-text">Tidak boleh menerima tamu.</span></div>
+      </div>
+    </details>
+
+    <details class="rule-group">
+      <summary>🧼 Hygiene <span class="id-text">· Kebersihan</span></summary>
+      <div class="rule-list">
+        <div class="rule-item yes"><span class="mark">✓</span>Always wash hands before handling food. <span class="id-text">Selalu cuci tangan sebelum memasak.</span></div>
+        <div class="rule-item yes"><span class="mark">✓</span>Keep nails short, tie hair when working. <span class="id-text">Jaga kuku pendek, ikat rambut saat bekerja.</span></div>
+      </div>
+    </details>
+  </section>
+
+  <section id="baby" class="panel">
+    <div class="section-head">
+      <h2>👶 Baby / Child Care</h2>
+      <span class="id-text">Perawatan Anak</span>
+    </div>
+
+    <div class="note-strip">
+      📋 We will guide you further in person for anything below.<br>
+      <span class="id-text">Kami akan memberikan arahan langsung untuk semua hal di bawah ini.</span>
+    </div>
+
+    <details class="rule-group" open>
+      <summary>👶 Safety Basics <span class="id-text">· Dasar Keselamatan</span></summary>
+      <div class="rule-list">
+        <div class="rule-item yes"><span class="mark">✓</span>Child safety is the most important thing, always. <span class="id-text">Keselamatan anak adalah yang terpenting.</span></div>
+        <div class="rule-item no"><span class="mark">✕</span>Never leave the child alone while caring for them. <span class="id-text">Jangan pernah meninggalkan anak sendirian.</span></div>
+        <div class="rule-item no"><span class="mark">✕</span>Do not give food/medicine without asking us. <span class="id-text">Jangan memberi makanan/obat tanpa izin.</span></div>
+      </div>
+    </details>
+  </section>
+
+  <section id="contacts" class="panel">
+    <div class="section-head">
+      <h2>📞 Contacts</h2>
+      <span class="id-text">Kontak Penting</span>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card emergency">
+        <h4>🚨 Emergency (Ambulance / Police / Fire)</h4>
+        <div class="num">995 / 999</div>
+      </div>
+      <div class="contact-card">
+        <h4>Sir</h4>
+        <div class="num">+65 0000 0000</div>
+      </div>
+      <div class="contact-card">
+        <h4>Mdm</h4>
+        <div class="num">+65 0000 0000</div>
+      </div>
+      <div class="contact-card">
+        <h4>Family Doctor / Clinic</h4>
+        <div class="num">+65 0000 0000</div>
+      </div>
+      <div class="contact-card">
+        <h4>Employment Agency</h4>
+        <div class="num">+65 0000 0000</div>
+      </div>
+      <div class="contact-card">
+        <h4>Nearest Neighbour / Relative</h4>
+        <div class="num">+65 0000 0000</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Made with care for our home 🏡 · <span class="id-text">Dibuat dengan penuh perhatian untuk rumah kami</span>
+</footer>
+
+<script>
+  const buttons = document.querySelectorAll('nav.tabs button');
+  const panels = document.querySelectorAll('section.panel');
+  buttons.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      buttons.forEach(b=>b.classList.remove('active'));
+      panels.forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.target).classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+</script>
+
+</body>
+</html>
